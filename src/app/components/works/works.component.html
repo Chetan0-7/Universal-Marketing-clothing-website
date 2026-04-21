@@ -1,0 +1,41 @@
+<section id="works" class="works section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="works__header">
+      <span class="section-label animate-on-scroll delay-1">What We Do</span>
+      <h2 class="section-title animate-on-scroll delay-2">Our <span class="highlight">Works</span></h2>
+      <p class="section-subtitle animate-on-scroll delay-3">
+        From precision school uniforms to custom-stitched masterpieces — every garment crafted with skill, speed, and style.
+      </p>
+    </div>
+
+    <!-- Image Cards Grid -->
+    <div class="works__grid">
+      @for (work of works; track work.title) {
+        <article class="work-card animate-on-scroll {{ work.delay }}" (click)="navigate(work.route)">
+          <!-- Image with zoom on hover -->
+          <div class="work-card__image-wrap">
+            <img [src]="work.image" [alt]="work.title" class="work-card__image">
+            <div class="work-card__overlay"></div>
+            <span class="work-card__tag">{{ work.tag }}</span>
+          </div>
+          <!-- Text below image -->
+          <div class="work-card__body">
+            <span class="work-card__number">0{{ $index + 1 }}</span>
+            <h3 class="work-card__title">{{ work.title }}</h3>
+            <p class="work-card__subtitle">{{ work.subtitle }}</p>
+            <p class="work-card__desc">{{ work.description }}</p>
+            <a class="work-card__link" (click)="navigate(work.route); $event.stopPropagation()">
+            <span>Learn More</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          </a>
+          </div>
+        </article>
+      }
+    </div>
+
+  </div>
+</section>

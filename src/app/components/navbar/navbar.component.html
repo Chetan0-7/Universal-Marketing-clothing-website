@@ -1,0 +1,47 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="navbar__container container">
+    <!-- Brand -->
+    <div class="navbar__brand" (click)="goHome()">
+      <span class="brand-name">Universal Marketing</span>
+    </div>
+
+    <!-- Desktop Nav Links -->
+    <ul class="navbar__links">
+      <li>
+        <button class="nav-link" [class.active]="activeSection() === 'about' && !isDetailPage()" (click)="scrollTo('about')">
+          About Us
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" [class.active]="activeSection() === 'legacy' && !isDetailPage()" (click)="scrollTo('legacy')">
+          Our Legacy
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" [class.active]="activeSection() === 'works' || isDetailPage()" (click)="scrollTo('works')">
+          Our Works
+        </button>
+      </li>
+      <li>
+        <button class="nav-link nav-link--cta" [class.active]="activeSection() === 'contact' && !isDetailPage()" (click)="scrollTo('contact')">
+          Contact Us
+        </button>
+      </li>
+    </ul>
+
+    <!-- Hamburger -->
+    <button class="navbar__hamburger" [class.open]="isMenuOpen()" (click)="toggleMenu()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="navbar__mobile" [class.open]="isMenuOpen()">
+    <button class="nav-link" [class.active]="activeSection() === 'about' && !isDetailPage()" (click)="scrollTo('about')">About Us</button>
+    <button class="nav-link" [class.active]="activeSection() === 'legacy' && !isDetailPage()" (click)="scrollTo('legacy')">Our Legacy</button>
+    <button class="nav-link" [class.active]="activeSection() === 'works' || isDetailPage()" (click)="scrollTo('works')">Our Works</button>
+    <button class="nav-link" [class.active]="activeSection() === 'contact' && !isDetailPage()" (click)="scrollTo('contact')">Contact Us</button>
+  </div>
+</nav>

@@ -1,0 +1,27 @@
+<section id="legacy" class="legacy section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="legacy__header">
+      <span class="section-label animate-on-scroll delay-1">Our Story</span>
+      <h2 class="section-title animate-on-scroll delay-2">A Legacy Built on<br><span class="highlight">Excellence</span></h2>
+      <p class="section-subtitle animate-on-scroll delay-3">
+        Founded with a vision to redefine clothing standards, Universal Marketing has grown from
+        a small tailoring shop to a trusted name in premium garment solutions. Our journey
+        is one of relentless dedication to quality, artistry, and client satisfaction.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="legacy__cards">
+      @for (card of cards; track card.title) {
+        <div class="legacy-card animate-on-scroll {{ card.delay }}">
+          <div class="legacy-card__icon">{{ card.icon }}</div>
+          <h3 class="legacy-card__title">{{ card.title }}</h3>
+          <p class="legacy-card__desc">{{ card.description }}</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,132 @@
+// ─── Legacy Section ────────────────────────────────────────────
+.legacy {
+  position: relative;
+  overflow: hidden;
+  background: #0f0f0f;
+
+  // Gold ambient at top centre
+  &::before {
+    content: '';
+    position: absolute;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(212,175,55,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .section-title {
+    color: #ffffff;
+    font-family: var(--font-display);
+  }
+
+  .section-subtitle {
+    color: rgba(255,255,255,0.58);
+  }
+
+  &__header {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 72px;
+    position: relative;
+    z-index: 1;
+
+    .section-subtitle { margin: 0 auto; }
+
+    // Decorative gold line
+    &::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 2px;
+      background: var(--gold-gradient);
+      margin: 28px auto 0;
+      border-radius: 2px;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+
+    @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 560px)  { grid-template-columns: 1fr; }
+  }
+}
+
+// ─── Legacy Card ──────────────────────────────────────────────
+.legacy-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212,175,55,0.15);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3),
+              inset 0 1px 0 rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 28px 64px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(212,175,55,0.3);
+    border-color: rgba(212,175,55,0.35);
+
+    .legacy-card__icon {
+      background: rgba(212,175,55,0.18);
+      box-shadow: 0 0 24px rgba(212,175,55,0.28);
+      border-color: rgba(212,175,55,0.4);
+    }
+  }
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-family: sans-serif;
+    transition: all 0.35s ease;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    // Guaranteed readable white — no gradient clip here
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  &__desc {
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    // Strong contrast: not too dim
+    color: rgba(255,255,255,0.62);
+    line-height: 1.85;
+  }
+}
+
+// ─── Redefine .highlight for dark section ─────────────────────
+.legacy .highlight {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+}

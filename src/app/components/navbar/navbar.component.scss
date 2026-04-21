@@ -1,0 +1,165 @@
+// ─── Navbar ───────────────────────────────────────────────────
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  // Strong glassmorphism — stays readable over both light/dark sections
+  background: rgba(15,15,15,0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+
+  &.scrolled {
+    background: rgba(10,10,10,0.91);
+    box-shadow: 0 2px 32px rgba(0,0,0,0.4);
+    border-bottom-color: rgba(212,175,55,0.22);
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  &__brand {
+    cursor: pointer;
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      // Always readable on dark navbar
+      color: #ffffff;
+      transition: color 0.3s ease;
+
+      &:hover { color: var(--color-gold-light); }
+    }
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+
+    @media (max-width: 768px) { display: none; }
+  }
+
+  &__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+
+    &:hover { background: rgba(212,175,55,0.12); }
+
+    span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    &.open {
+      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+
+    @media (max-width: 768px) { display: flex; }
+  }
+
+  &__mobile {
+    display: none;
+    flex-direction: column;
+    padding: 0 24px;
+    gap: 2px;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(212,175,55,0.15);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease;
+
+    &.open {
+      max-height: 320px;
+      padding: 16px 24px 24px;
+    }
+
+    @media (max-width: 768px) { display: flex; }
+  }
+}
+
+// ─── Nav Links ────────────────────────────────────────────────
+.nav-link {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  // White text — always readable on dark navbar
+  color: rgba(255,255,255,0.72);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: color 0.25s ease;
+  position: relative;
+  letter-spacing: 0.02em;
+
+  // Animated gold underline
+  &::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 2px;
+    height: 1.5px;
+    background: var(--gold-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    border-radius: 2px;
+  }
+
+  &:hover {
+    color: var(--color-gold-light);
+    &::after { transform: scaleX(1); }
+  }
+
+  &.active {
+    color: var(--color-gold);
+    font-weight: 600;
+    &::after { transform: scaleX(1); }
+  }
+
+  // CTA link — gold pill
+  &--cta {
+    background: var(--gold-gradient);
+    color: var(--color-black) !important;
+    font-weight: 700;
+    padding: 9px 20px;
+    border-radius: 4px;
+    margin-left: 8px;
+    letter-spacing: 0.04em;
+
+    &::after { display: none; }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212,175,55,0.4);
+    }
+
+    &.active { opacity: 0.9; }
+  }
+}

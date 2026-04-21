@@ -1,0 +1,92 @@
+<div class="detail-page">
+
+  <!-- Hero -->
+  <section class="detail-hero">
+    <div class="detail-hero__bg"></div>
+    <div class="container detail-hero__content">
+      <button class="back-btn" (click)="goBack()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Our Works
+      </button>
+      <span class="section-label">Institutions &amp; Schools</span>
+      <h1 class="detail-hero__title">School <span class="highlight">Uniforms</span></h1>
+      <p class="detail-hero__subtitle">
+        Precision-tailored uniforms for every institution — durable, consistent, and sharp across entire student bodies.
+      </p>
+    </div>
+    <div class="detail-hero__divider"></div>
+  </section>
+
+  <!-- Overview -->
+  <section class="detail-overview section">
+    <div class="container">
+      <div class="detail-overview__grid">
+
+        <div class="detail-overview__image-col animate-on-scroll slide-left">
+          <div class="detail-img-frame">
+            <div class="detail-img-placeholder">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="placeholder-icon">
+                <rect width="120" height="120" rx="8" fill="rgba(212,175,55,0.06)"/>
+                <path d="M40 80L40 50C40 45 44 42 48 40L60 36L72 40C76 42 80 45 80 50L80 80" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="60" cy="28" r="8" stroke="#d4af37" stroke-width="2"/>
+                <path d="M52 55h16M52 63h16M52 71h10" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>School Uniforms</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-overview__text-col animate-on-scroll delay-2">
+          <span class="section-label">What We Offer</span>
+          <h2 class="section-title">Built for <span class="highlight">Every School</span></h2>
+          <p class="detail-overview__desc">
+            At Universal Marketing, we understand that school uniforms are more than just clothing — they represent pride, unity, and discipline. Our institutional tailoring division has supplied uniforms to hundreds of schools across the region, consistently meeting the highest standards of quality, comfort, and durability.
+          </p>
+          <p class="detail-overview__desc">
+            Whether you need a few dozen pieces or thousands of sets, our production capacity and quality control systems ensure every garment meets your exact specifications — on time, every time.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="detail-features">
+    <div class="container">
+      <div class="detail-features__header animate-on-scroll">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title">Key <span class="highlight">Features</span></h2>
+      </div>
+      <ul class="features-list">
+        @for (feature of features; track feature; let i = $index) {
+          <li class="features-list__item animate-on-scroll" [style.transition-delay]="(i * 0.09) + 's'">
+            <span class="features-list__icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <polyline points="20 6 9 17 4 12" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>{{ feature }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="detail-cta">
+    <div class="container detail-cta__inner animate-on-scroll">
+      <h2 class="detail-cta__title">Ready to Outfit Your <span class="highlight">Institution?</span></h2>
+      <p class="detail-cta__sub">Get in touch for a custom quote — bulk pricing available for all school sizes.</p>
+      <button class="btn-primary" (click)="goContact()">
+        Contact Us
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+</div>
